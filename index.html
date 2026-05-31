@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commissioner Brad Host &mdash; June Community Newsletter</title>
+<style>
+  :root{
+    --black:#0a0a0a;
+    --cream:#efe4c8;
+    --dim:#a89a73;
+    --ink:#15130d;
+    --accent:#c2683f;
+    --rule:#2a2820;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .sans{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+
+  /* paper-grain overlay */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.045;mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* scroll progress bar */
+  #prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:80;transition:width .15s linear;}
+
+  /* shared eyebrow label */
+  .kk{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.28em;
+    font-size:11.5px;
+    color:var(--accent);
+    font-weight:700;
+    margin-bottom:22px;
+  }
+
+  /* COVER */
+  .cover{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:60px 24px;position:relative;
+  }
+  .cover .kk{color:var(--dim);margin-bottom:30px;letter-spacing:.32em;font-size:11.5px;}
+  .cover h1{
+    font-size:clamp(34px,5.4vw,62px);line-height:1.08;font-weight:700;letter-spacing:.01em;max-width:22ch;
+  }
+  .cover .byline{
+    margin-top:32px;font-size:clamp(15px,1.8vw,18px);color:var(--dim);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    letter-spacing:.22em;text-transform:uppercase;
+  }
+  .cover .sub{
+    font-size:clamp(17px,2.2vw,22px);color:#cbbf9d;max-width:46ch;margin-top:36px;line-height:1.55;
+  }
+  .cover .scrollcue{
+    position:absolute;bottom:32px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+  }
+  .cover .scrollcue span{display:block;text-align:center;margin-top:6px;font-size:15px;animation:bob 1.8s infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  /* SECTIONS */
+  .section{
+    padding:110px 24px;display:flex;justify-content:center;border-top:1px solid var(--rule);
+    position:relative;
+  }
+  .section .inner{
+    max-width:680px;width:100%;
+    opacity:0;transform:translateY(28px);
+    transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1);
+  }
+  .section.in .inner{opacity:1;transform:none;}
+
+  .section h2{
+    font-size:clamp(30px,4.6vw,46px);line-height:1.1;font-weight:700;margin-bottom:34px;letter-spacing:-.005em;
+  }
+  .section p{
+    font-size:clamp(17px,1.9vw,19.5px);color:#dccfa8;margin-bottom:22px;
+  }
+  .section p.lede{
+    font-size:clamp(19px,2.1vw,22px);color:var(--cream);margin-bottom:26px;line-height:1.55;
+  }
+  .section p:last-child{margin-bottom:0;}
+
+  /* pull-quote / aside card */
+  .card{
+    background:var(--cream);color:var(--ink);
+    border-radius:3px;padding:22px 26px;margin:34px 0;
+    box-shadow:0 8px 30px rgba(0,0,0,.45);
+  }
+  .card .lab{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10.5px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;
+    display:block;margin-bottom:10px;
+  }
+  .card p{color:var(--ink);font-size:17px;margin:0;line-height:1.55;}
+  .card p + p{margin-top:10px;}
+  .card b{font-weight:700;}
+
+  /* peer-comparison grid inside STR section */
+  .peers{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 8px;
+  }
+  .peer{
+    background:rgba(239,228,200,.04);border:1px solid var(--rule);
+    padding:18px 16px;border-radius:3px;
+  }
+  .peer .where{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;
+    display:block;margin-bottom:8px;
+  }
+  .peer .what{font-size:15.5px;color:#dccfa8;line-height:1.45;}
+  @media (max-width:640px){
+    .peers{grid-template-columns:1fr;}
+  }
+
+  /* big standalone stat */
+  .stat{
+    text-align:center;margin:42px 0 10px;
+  }
+  .hugenum{
+    font-size:clamp(70px,13vw,140px);line-height:1;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;display:block;
+  }
+  .cap{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--dim);margin-top:16px;
+  }
+
+  /* in-text emphasis */
+  em.q{color:var(--cream);font-style:italic;}
+  strong.acc{color:var(--accent);font-weight:700;font-style:normal;}
+
+  /* divider rule between paragraphs */
+  hr.rule{border:none;border-top:1px solid var(--rule);margin:34px auto;width:60px;border-color:var(--accent);opacity:.6;}
+
+  /* CLOSE / footer */
+  .close{
+    padding:120px 24px 80px;text-align:center;border-top:1px solid var(--rule);
+  }
+  .close .kk{color:var(--accent);}
+  .close h2{
+    font-size:clamp(26px,4vw,40px);line-height:1.15;font-weight:700;margin-bottom:22px;max-width:22ch;margin-left:auto;margin-right:auto;
+  }
+  .close p{font-size:17px;color:#cbbf9d;max-width:46ch;margin:0 auto 18px;line-height:1.6;}
+  .signoff{
+    margin-top:48px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:28px;color:var(--cream);font-style:italic;
+  }
+  .name{
+    margin-top:6px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:var(--dim);
+  }
+
+  footer{
+    padding:40px 24px 80px;text-align:center;
+    max-width:660px;margin:0 auto;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:12px;color:var(--dim);line-height:1.7;
+  }
+  footer b{color:var(--cream);}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="kk">Birmingham &middot; June 2026</div>
+  <h1>Community Updates from Birmingham Commissioner Brad Host</h1>
+  <p class="sub">Straight talk on progress, frustrations, and the work still ahead.</p>
+  <div class="scrollcue">Read the issues<span>&darr;</span></div>
+</section>
+
+<!-- INTRO -->
+<section class="section" id="s-intro">
+  <div class="inner">
+    <p class="lede">With summer right around the corner, I&rsquo;m pleased to report progress on a number of issues important to Birmingham residents. My colleagues and I on the City Commission are not batting 1,000, but here are quick updates on some of our accomplishments &mdash; and remaining challenges.</p>
+  </div>
+</section>
+
+<!-- COMMUNITY HOUSE -->
+<section class="section" id="s-house">
+  <div class="inner">
+    <div class="kk">Section One &middot; Community House</div>
+    <h2>Writing the Community House&rsquo;s Next Chapter</h2>
+    <p>On May 17, the Birmingham Community House accepted the City&rsquo;s <strong class="acc">$5.2 million</strong> offer to acquire the beloved institution&rsquo;s Bates Street building and land. The purchase, pending bankruptcy court approval, places the future of the facility&rsquo;s community programs in the hands of the people of Birmingham. It&rsquo;s now up to all of us to make the most of this opportunity.</p>
+    <p>The City of Birmingham Community House Foundation is being formed to develop programming and manage operations. A nine-member board, with two commissioners, will be named in the coming weeks. Stay tuned for more news on that &mdash; and what you can do to get involved and share your ideas.</p>
+    <p>Protecting this amazing asset is a big win for the City, assuring our community will continue benefiting from the experiences and services enjoyed by generations of Birmingham residents.</p>
+  </div>
+</section>
+
+<!-- STRs -->
+<section class="section" id="s-str">
+  <div class="inner">
+    <div class="kk">Section Two &middot; Short Term Rentals</div>
+    <h2>We Get Serious About Short Term Rentals</h2>
+
+    <p>For more than five years, I&rsquo;ve been relaying to the City and Commission horror stories from Birmingham residents living in neighborhoods with Short Term Rentals (STRs). The dismissive response to my repeated motions &mdash; the most recent in February &mdash; to even get a discussion of STRs on our agenda was always: <em class="q">&ldquo;Brad, despite what you&rsquo;re hearing, STRs are not a problem here.&rdquo;</em></p>
+
+    <p>Regrettably, it took a near tragedy in April for us to address this growing threat to the character, property values and safety of our residential neighborhoods.</p>
+
+    <p>So far, the City has placed a <strong class="acc">180-day moratorium</strong> on new rentals of 30 days or less and is preparing stiffened regulations to propose to the Commission. The Police and Buildings Departments are coordinating response to violations, holding monthly meetings to get on top of this cancer in our community.</p>
+
+    <div class="card">
+      <span class="lab">What peer communities have done</span>
+      <p>And we&rsquo;re not breaking new ground here. Communities right next door have already walked this road. Each of them reached the same common-sense conclusion: <b>residential neighborhoods are for residents.</b> What Birmingham is now pursuing is well-tested, legally defensible and proven to work. We don&rsquo;t have to guess whether it will.</p>
+    </div>
+
+    <div class="peers">
+      <div class="peer">
+        <span class="where">Grosse Pointe City</span>
+        <div class="what">Banned STRs in all residential zones, allowing them only in a handful of commercial and mixed-use districts.</div>
+      </div>
+      <div class="peer">
+        <span class="where">Grosse Pointe Park</span>
+        <div class="what">Went further &mdash; prohibits any new STRs in residential neighborhoods, investor-owned or owner-occupied.</div>
+      </div>
+      <div class="peer">
+        <span class="where">Bloomfield Township</span>
+        <div class="what">Outlawed rentals under 30 days when the owner isn&rsquo;t home.</div>
+      </div>
+    </div>
+
+    <p>I&rsquo;ll keep the heat on to make sure we don&rsquo;t lose our sense of urgency. And we&rsquo;ll keep STRs in mind as we reexamine our zoning and long-term planning. STRs are one form of damage done when residential neighborhoods are allowed to be commercialized.</p>
+
+    <p>Thank goodness no one was injured or worse on April 11. We literally dodged a bullet.</p>
+  </div>
+</section>
+
+<!-- 400 E. LINCOLN -->
+<section class="section" id="s-lincoln">
+  <div class="inner">
+    <div class="kk">Section Three &middot; 400 E. Lincoln</div>
+    <h2>Challenging Siloed Planning at 400 E. Lincoln</h2>
+    <p>With renovation designs almost complete to accommodate the offices and programs of Next on the first floor of 400 East Lincoln (the YMCA is scheduled to vacate the building by the end of August), it&rsquo;s critical we think now about what&rsquo;s going to happen on the building&rsquo;s other two floors. We refer to this as <em class="q">&ldquo;Phase 2.&rdquo;</em></p>
+
+    <p>The financial viability of this asset, owned by Birmingham taxpayers, requires the building&rsquo;s second and lower levels be ADA accessible to allow income-producing tenants to use the two-thirds of the building not used by Next. The YMCA has been paying 100% of the operating costs. The problem is, there is no elevator to the upper level, and the existing elevator to the lower level is not ADA compliant.</p>
+
+    <p>When I brought this issue to the City&rsquo;s and Commission&rsquo;s attention, the elevator discussion was pushed off, dismissed as unrelated to the design for the first floor. <em class="q">&ldquo;Brad, let&rsquo;s get the layout of the Next space done first,&rdquo;</em> was the response.</p>
+
+    <div class="card">
+      <span class="lab">The cost of siloed thinking</span>
+      <p>This is an example of the siloed thinking that so often costs us time and money. <b>Your money.</b></p>
+    </div>
+
+    <p>If Phase 2 (whatever it turns out to be) is successful, two thirds of the people entering the building at street (parking-lot) level may be headed for the upper or lower levels &mdash; not the Next space on the first floor. How does this impact the lobby? Should there be two lobbies? Now is the time, while the entry-level space is being planned, to determine the best location and required construction necessary to fully integrate elevator access into the first-floor layout.</p>
+
+    <p>Ignoring this is like designing the lobby of the Empire State Building without elevators to reach the 101 floors above. (That would not have been a problem for King Kong, but the building&rsquo;s owners would sure have difficulty leasing the upper floors.)</p>
+
+    <p>I&rsquo;ve suggested we direct the planners to integrate this critical future requirement into their design and cost analysis. And of course, any expenses related to the planning and execution of this aspect of renovation should be paid for by the City &mdash; not taken out of the approved senior millage.</p>
+
+    <p>If you dislike siloed thinking as much as I do, please drop a note to the City and the Commission requesting they consider my common-sense suggestion ASAP.</p>
+  </div>
+</section>
+
+<!-- WIMBLETON -->
+<section class="section" id="s-wimbleton">
+  <div class="inner">
+    <div class="kk">Section Four &middot; Wimbleton</div>
+    <h2>Learning the Lessons of Wimbleton</h2>
+
+    <div class="stat">
+      <span class="hugenum">9</span>
+      <div class="cap">months of construction &middot; and still counting</div>
+    </div>
+
+    <p>It&rsquo;s an understatement to say the residents living on Wimbleton Drive between Oxford and Woodward are unhappy with the road construction they&rsquo;ve been enduring since Labor Day last year. The project is still not complete after nine months of miscommunication, torn-up road surface, dust, mud and noise. And because contractors missed the spring planting season, replacement trees along easements cannot be planted until fall.</p>
+
+    <p>Utility updates and road resurfacing on the east portion of Wimbleton between Oxford and Adams are scheduled to begin soon. The City is hoping that with a new contractor and performance deadlines in place, things will go better. The challenge we have to address our aging infrastructure and 25 miles of <em class="q">&ldquo;unimproved&rdquo;</em> road surfaces gets even tougher when construction planning and execution are this bad.</p>
+
+    <p>I&rsquo;ll be asking the City Manager at our next Commission meeting on <strong class="acc">June 8</strong> to prepare an analysis of the Wimbleton debacle to identify lessons learned and make recommendations for improvements. And my motion will call for the assessment to be completed in a lot less than nine months.</p>
+
+    <p>I&rsquo;m pretty sure I&rsquo;ll get a second, but there&rsquo;s no guarantee my motion will pass. I&rsquo;ll let you know in my next update how my fellow commissioners voted.</p>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+  <div class="kk">See You at the Farmers Market</div>
+  <h2>Stop by and say hello.</h2>
+  <p>I&rsquo;ve enjoyed speaking with many of you at the Birmingham Farmers Market. I&rsquo;m there most Sundays between 11:00 and noon to hear what&rsquo;s most important to you and your family.</p>
+  <p>As always, please consider presenting your ideas at one of our Commission meetings &mdash; held the second and fourth Mondays of each month at 7:00 pm in the Commission Room on the second floor of the Municipal Building, 151 Martin Street &mdash; or send us your thoughts at <b>city-commission@bhamgov.org</b>.</p>
+
+  <div class="signoff">Hope to see you soon,</div>
+  <div class="signoff" style="margin-top:4px;">Brad</div>
+  <div class="name">Brad Host &middot; Birmingham City Commissioner</div>
+</section>
+
+<footer>
+  <b>PS:</b> These thoughts are mine and do not necessarily reflect the positions of my fellow Commissioners or the City of Birmingham.
+</footer>
+
+<script>
+  // scroll progress bar
+  const prog = document.getElementById('prog');
+  function setProg(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const p = max ? (h.scrollTop / max) : 0;
+    prog.style.width = (p*100) + '%';
+  }
+  document.addEventListener('scroll', setProg, {passive:true});
+  setProg();
+
+  // reveal sections on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, {threshold:0.18});
+  document.querySelectorAll('.section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
